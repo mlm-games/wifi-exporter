@@ -3171,7 +3171,7 @@ dependencies = [
  "repose-render-wgpu",
  "repose-text",
  "repose-ui",
- "rlobkit-app-events 0.8.40",
+ "rlobkit-app-events",
  "rustc-hash 2.1.5",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -3254,21 +3254,6 @@ dependencies = [
  "unicode-segmentation",
  "web-time",
  "webbrowser",
-]
-
-[[package]]
-name = "rlobkit-app-events"
-version = "0.5.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c42ed5f997919f2fe4e2eeaac675b9a0054a013051bcfe268ee08337bf0d519b"
-dependencies = [
- "jni",
- "jni-min-helper",
- "log",
- "paranoid-android",
- "tracing",
- "tracing-log",
- "tracing-subscriber",
 ]
 
 [[package]]
@@ -4547,7 +4532,7 @@ dependencies = [
  "repose-material",
  "repose-platform",
  "repose-ui",
- "rlobkit-app-events 0.5.13",
+ "rlobkit-app-events",
  "serde",
  "serde_json",
  "winit",
