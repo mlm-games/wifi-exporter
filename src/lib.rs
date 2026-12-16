@@ -78,11 +78,11 @@ fn app(_s: &mut Scheduler, _rc: &RenderContext) -> View {
                             } else {
                                 th.error_container
                             },
-                            content_color: if can_import {
+                            content_color: Some(if can_import {
                                 th.on_primary_container
                             } else {
                                 th.on_error_container
-                            },
+                            }),
                             shape_radius: Dp(20.0),
                             ..Default::default()
                         },
@@ -151,7 +151,7 @@ fn app(_s: &mut Scheduler, _rc: &RenderContext) -> View {
                     SurfaceConfig {
                         modifier: Modifier::new().fill_max_width().clip_rounded(Dp(12.0)),
                         color: th.surface_container,
-                        content_color: th.on_surface,
+                        content_color: Some(th.on_surface),
                         shape_radius: Dp(12.0),
                         ..Default::default()
                     },
@@ -381,7 +381,7 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
                                 bottom: Dp(4.0),
                             }),
                         container_color: th.surface_container_low,
-                        content_color: th.on_surface,
+                        content_color: Some(th.on_surface),
                         shape_radius: Dp(16.0),
                         tonal_elevation: Dp(1.0),
                         ..Default::default()
