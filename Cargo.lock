@@ -3057,9 +3057,9 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "repose-app"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ed051adf83c3f895c4b7f600d4138aade7a48d8e7628a55c3e697a2d0802bb9"
+checksum = "6677c7d32b1cd3c06fd10ea534365e437ae29482c7d4af43e48eab127b6c492b"
 dependencies = [
  "log",
  "repose-core",
@@ -3070,9 +3070,9 @@ dependencies = [
 
 [[package]]
 name = "repose-canvas"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed11fce522bd2a7fbcd376d060e172dedad9441670ebb621cd6d45b21b97b7f7"
+checksum = "732e62acf0c69106e989d6887f7f4d95f5b83d5fc88c0d5a44a0fc20e00bf66f"
 dependencies = [
  "lyon_path",
  "lyon_tessellation",
@@ -3082,9 +3082,9 @@ dependencies = [
 
 [[package]]
 name = "repose-core"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "45a7d105cca73c893932313a7c5c5a129cd8ffd7303bc88ae392a91b6ae9e75e"
+checksum = "0623917a808cd9cd8fd871a86932dd37f7a0fd0247a26634e25315c93ed6bd97"
 dependencies = [
  "accesskit",
  "log",
@@ -3097,9 +3097,9 @@ dependencies = [
 
 [[package]]
 name = "repose-devtools"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4849b67ca8ffffcc674c138740b582c8c6fcd9444c6350c751e9cb3b317013f"
+checksum = "0e05ce569f5f321f72e284a2bb660f993ae3a8b797f8eb546e50b31e1e42a61b"
 dependencies = [
  "repose-core",
  "web-time",
@@ -3108,9 +3108,9 @@ dependencies = [
 
 [[package]]
 name = "repose-macros"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ede8eca4d062d56c312884ec59e950984882330dfc70ddd76b3baaf8ee5c598"
+checksum = "094b9f1a235e84124a4179c0fc1fe306763bec6ac1d3666ce9869a4f613590e6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3119,9 +3119,9 @@ dependencies = [
 
 [[package]]
 name = "repose-material"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dec4494cd380f2298a4b2955f679c46cd59cf3203c15266c035bc5e1b7e60afc"
+checksum = "fde1058f2d36a616f34027592ec50ef217d50625f671c57a99caa86daaf352ce"
 dependencies = [
  "repose-canvas",
  "repose-core",
@@ -3133,9 +3133,9 @@ dependencies = [
 
 [[package]]
 name = "repose-navigation"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "64ed613857cc4f455ddf0ba525507616853e77e36ecda1e7e3d8954fc196ee8e"
+checksum = "ceb845edf5784934ff5cc68346a4d5314d69ab74a8430be4d3d2d03505336cfb"
 dependencies = [
  "log",
  "repose-core",
@@ -3146,9 +3146,9 @@ dependencies = [
 
 [[package]]
 name = "repose-platform"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ffe5bfe696989a7bfbecc10d4f9a9718e61b7d67084d1d3823df340d60bd178"
+checksum = "60f4877d1fffd20e84a07dfa56899dea3f7099020e4eea1fead7ee106afe5e7a"
 dependencies = [
  "accesskit",
  "accesskit_android",
@@ -3184,9 +3184,9 @@ dependencies = [
 
 [[package]]
 name = "repose-render-wgpu"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb4085ae9c7691a7f811486bea9577a6f7edecc92f073ae2e5ad40c9dc60736d"
+checksum = "866f81c6726ccc1ee9e0013403fbb91c34f36ebc7a5ce0d7bed1fc5d07842269"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3206,9 +3206,9 @@ dependencies = [
 
 [[package]]
 name = "repose-text"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "948c2138ae890b6d86d2e04fb6a67c0e1807dd8e832c151d29eb616d666ab9c8"
+checksum = "5edc236e0b7d8be92c1207d76edc172bb49ff684404938319b2ddf9b2e02d185"
 dependencies = [
  "font-awl",
  "js-sys",
@@ -3227,9 +3227,9 @@ dependencies = [
 
 [[package]]
 name = "repose-tree"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5efbf45da5f2a7049bedb81ff5203b987a80c1937fb6a234fcecb65479f52870"
+checksum = "7843717c3759e8b5862cfe52676d78041ad8ed519887282a668c18556d3af476"
 dependencies = [
  "log",
  "rapidhash",
@@ -3242,9 +3242,9 @@ dependencies = [
 
 [[package]]
 name = "repose-ui"
-version = "0.39.61"
+version = "0.39.62"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bed2e4b45d0eb3c076ba8f5fb601e5e693612c193d4989fd0142375eaff4ea9e"
+checksum = "89e73a74093768c0149229537077ea541bcbf747487a510a3c35c405d958c0f0"
 dependencies = [
  "log",
  "repose-core",
