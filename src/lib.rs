@@ -454,7 +454,7 @@ pub extern "C" fn android_main(android_app: AndroidApp) {
     );
     let _ = ANDROID_APP.set(android_app.clone());
 
-    rlobkit_app_events::insets::set_on_insets(Box::new(|insets| {
+    rlobkit_app_events::insets::set_on_insets(Box::new(|insets: rlobkit_app_events::insets::WindowInsets| {
         let r = repose_core::locals::WindowInsets {
             top: insets.top,
             bottom: insets.bottom,
