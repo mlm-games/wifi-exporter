@@ -4,7 +4,8 @@ mod android_jni;
 mod parsers;
 
 use android_jni::{share_text, write_json_via_mediastore};
-use log::{LevelFilter, warn};
+use repose_core::{Dp, Sp};
+use log::warn;
 use parsers::{
     WifiCred, build_json, get_api_level, parse_imported_json, su_add_network, su_cat,
     su_import_all, try_read_with_su,
@@ -52,26 +53,26 @@ fn app(_s: &mut Scheduler, _rc: &RenderContext) -> View {
 
     repose_material::material3::MaterialTheme(th, || {
         Box(Modifier::new().fill_max_size().background(th.background)).child(
-            Column(Modifier::new().fill_max_size().padding(20.0)).with_children(vec![
+            Column(Modifier::new().fill_max_size().padding(Dp(20.0))).with_children(vec![
                 Column(
                     Modifier::new()
                         .fill_max_width()
                         .padding_values(PaddingValues {
-                            top: 8.0,
-                            left: 4.0,
-                            right: 4.0,
-                            bottom: 12.0,
+                            top: Dp(8.0),
+                            left: Dp(4.0),
+                            right: Dp(4.0),
+                            bottom: Dp(12.0),
                         }),
                 )
                 .with_children(vec![
                     Text("WiFi Exporter")
-                        .size(28.0)
+                        .size(Sp(28.0))
                         .color(th.on_background)
                         .font_weight(FontWeight::BOLD),
-                    Space(Modifier::new().height(6.0)),
+                    Space(Modifier::new().height(Dp(6.0))),
                     Surface(
                         SurfaceConfig {
-                            modifier: Modifier::new().clip_rounded(20.0),
+                            modifier: Modifier::new().clip_rounded(Dp(20.0)),
                             color: if can_import {
                                 th.primary_container
                             } else {
@@ -82,84 +83,84 @@ fn app(_s: &mut Scheduler, _rc: &RenderContext) -> View {
                             } else {
                                 th.on_error_container
                             },
-                            shape_radius: 20.0,
+                            shape_radius: Dp(20.0),
                             ..Default::default()
                         },
                         || {
                             Box(Modifier::new().padding_values(PaddingValues {
-                                left: 12.0,
-                                right: 12.0,
-                                top: 6.0,
-                                bottom: 6.0,
+                                left: Dp(12.0),
+                                right: Dp(12.0),
+                                top: Dp(6.0),
+                                bottom: Dp(6.0),
                             }))
                             .child(
                                 Text(api_chip_text.clone())
-                                    .size(12.0)
+                                    .size(Sp(12.0))
                                     .font_weight(FontWeight::MEDIUM),
                             )
                         },
                     ),
                 ]),
-                Space(Modifier::new().height(16.0)),
-                Row(Modifier::new().fill_max_width().gap(12.0)).with_children(vec![
+                Space(Modifier::new().height(Dp(16.0))),
+                Row(Modifier::new().fill_max_width().gap(Dp(12.0))).with_children(vec![
                     Button(
                         Modifier::new().weight(1.0),
                         load_system_action.clone(),
                         ButtonConfig::default(),
-                        || Text("Load System").size(14.0),
+                        || Text("Load System").size(Sp(14.0)),
                     ),
                     FilledTonalButton(
                         Modifier::new().weight(1.0),
                         load_file_action.clone(),
                         ButtonConfig::default(),
-                        || Text("Load File").size(14.0),
+                        || Text("Load File").size(Sp(14.0)),
                     ),
                 ]),
-                Space(Modifier::new().height(12.0)),
-                Row(Modifier::new().fill_max_width().gap(12.0)).with_children(vec![
+                Space(Modifier::new().height(Dp(12.0))),
+                Row(Modifier::new().fill_max_width().gap(Dp(12.0))).with_children(vec![
                     OutlinedButton(
                         Modifier::new().weight(1.0),
                         save_action.clone(),
                         ButtonConfig::default(),
-                        || Text("Save JSON").size(14.0),
+                        || Text("Save JSON").size(Sp(14.0)),
                     ),
                     OutlinedButton(
                         Modifier::new().weight(1.0),
                         share_action.clone(),
                         ButtonConfig::default(),
-                        || Text("Share").size(14.0),
+                        || Text("Share").size(Sp(14.0)),
                     ),
                 ]),
-                Space(Modifier::new().height(14.0)),
+                Space(Modifier::new().height(Dp(14.0))),
                 {
                     let mut cfg = ButtonConfig::default();
                     cfg.enabled = can_import;
                     ElevatedButton(
-                        Modifier::new().fill_max_width().height(48.0),
+                        Modifier::new().fill_max_width().height(Dp(48.0)),
                         import_to_system_action.clone(),
                         cfg,
                         || {
                             Text("Import All to System")
-                                .size(14.0)
+                                .size(Sp(14.0))
                                 .font_weight(FontWeight::MEDIUM)
                         },
                     )
                 },
-                Space(Modifier::new().height(16.0)),
+                Space(Modifier::new().height(Dp(16.0))),
                 Surface(
                     SurfaceConfig {
-                        modifier: Modifier::new().fill_max_width().clip_rounded(12.0),
+                        modifier: Modifier::new().fill_max_width().clip_rounded(Dp(12.0)),
                         color: th.surface_container,
                         content_color: th.on_surface,
-                        shape_radius: 12.0,
+                        shape_radius: Dp(12.0),
                         ..Default::default()
                     },
                     || {
-                        Box(Modifier::new().padding(12.0))
-                            .child(Text(status.get()).size(13.0).color(th.on_surface_variant))
+                        Box(Modifier::new().padding(Dp(12.0)))
+                            .child(Text(status.get()).size(Sp(13.0)).color(th.on_surface_variant))
                     },
                 ),
-                Space(Modifier::new().height(16.0)),
+                Space(Modifier::new().height(Dp(16.0))),
                 Box(Modifier::new().weight(1.0).fill_max_width()).child(network_list(
                     creds.get(),
                     status_for_list,
@@ -331,7 +332,7 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
 
     let rows: Vec<View> = if creds.is_empty() {
         vec![
-            Box(Modifier::new().fill_max_width().padding(32.0)).child(
+            Box(Modifier::new().fill_max_width().padding(Dp(32.0))).child(
                 Column(
                     Modifier::new()
                         .fill_max_width()
@@ -339,11 +340,11 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
                 )
                 .with_children(vec![
                     Text("No networks loaded")
-                        .size(15.0)
+                        .size(Sp(15.0))
                         .color(th.on_surface_variant),
-                    Space(Modifier::new().height(6.0)),
+                    Space(Modifier::new().height(Dp(6.0))),
                     Text("Tap Load System (root) or Load File")
-                        .size(12.0)
+                        .size(Sp(12.0))
                         .color(th.outline),
                 ]),
             ),
@@ -374,41 +375,41 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
                         modifier: Modifier::new()
                             .fill_max_width()
                             .padding_values(PaddingValues {
-                                left: 2.0,
-                                right: 2.0,
-                                top: 4.0,
-                                bottom: 4.0,
+                                left: Dp(2.0),
+                                right: Dp(2.0),
+                                top: Dp(4.0),
+                                bottom: Dp(4.0),
                             }),
                         container_color: th.surface_container_low,
                         content_color: th.on_surface,
-                        shape_radius: 16.0,
-                        tonal_elevation: 1.0,
+                        shape_radius: Dp(16.0),
+                        tonal_elevation: Dp(1.0),
                         ..Default::default()
                     },
                     {
                         let c = c.clone();
                         move || {
-                            Row(Modifier::new().fill_max_width().padding(14.0).gap(12.0))
+                            Row(Modifier::new().fill_max_width().padding(Dp(14.0)).gap(Dp(12.0)))
                                 .with_children(vec![
                                     Box(Modifier::new()
-                                        .size(40.0, 40.0)
+                                        .size(Dp(40.0), Dp(40.0))
                                         .background(th.primary_container)
-                                        .clip_rounded(20.0))
+                                        .clip_rounded(Dp(20.0)))
                                     .child(
                                         Box(Modifier::new()
                                             .fill_max_size()
                                             .content_alignment(Alignment::Center))
-                                        .child(Text("≋").size(16.0).color(th.on_primary_container)),
+                                        .child(Text("≋").size(Sp(16.0)).color(th.on_primary_container)),
                                     ),
-                                    Column(Modifier::new().weight(1.0).gap(2.0)).with_children(
+                                    Column(Modifier::new().weight(1.0).gap(Dp(2.0))).with_children(
                                         vec![
                                             Text(c.ssid.clone())
-                                                .size(15.0)
+                                                .size(Sp(15.0))
                                                 .color(th.on_surface)
                                                 .font_weight(FontWeight::MEDIUM)
                                                 .overflow_ellipsize(),
                                             Text(pass_display.to_string())
-                                                .size(12.0)
+                                                .size(Sp(12.0))
                                                 .color(th.on_surface_variant)
                                                 .overflow_ellipsize(),
                                         ],
@@ -417,10 +418,10 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
                                         let mut cfg = ButtonConfig::default();
                                         cfg.enabled = can_import;
                                         FilledTonalButton(
-                                            Modifier::new().size(44.0, 44.0),
+                                            Modifier::new().size(Dp(44.0), Dp(44.0)),
                                             add_action.clone(),
                                             cfg,
-                                            || Text("+").size(18.0),
+                                            || Text("+").size(Sp(18.0)),
                                         )
                                     },
                                 ])
@@ -434,7 +435,7 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
     ScrollArea(
         Modifier::new().fill_max_size(),
         scroll_state,
-        Column(Modifier::new().fill_max_width().gap(4.0)).with_children(rows),
+        Column(Modifier::new().fill_max_width().gap(Dp(4.0))).with_children(rows),
     )
 }
 
@@ -447,7 +448,10 @@ fn ts_secs() -> u64 {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn android_main(android_app: AndroidApp) {
-    android_logger::init_once(android_logger::Config::default().with_max_level(LevelFilter::Info));
+    rlobkit_app_events::android_log::init(
+        env!("CARGO_PKG_NAME"),
+        concat!(env!("CARGO_PKG_NAME"), "=info"),
+    );
     let _ = ANDROID_APP.set(android_app.clone());
 
     rlobkit_app_events::insets::set_on_insets(Box::new(|insets| {
@@ -457,6 +461,7 @@ pub extern "C" fn android_main(android_app: AndroidApp) {
             left: insets.left,
             right: insets.right,
             ime_bottom: insets.ime_bottom,
+            corner_radius: 0.0,
         };
         repose_core::locals::set_window_insets_default(r);
     }));

@@ -32,13 +32,12 @@ categories = ["android.intent.category.LAUNCHER"]
 [dependencies]
 anyhow = "1"
 log = "0.4"
-android_logger = "0.15"
 jni = "0.22"
 ndk = "0.9"
-repose-core = "0.28"
-repose-ui = "0.28"
-repose-material = "0.28"
-repose-platform = { version = "0.28" }
+repose-core = "0.39"
+repose-ui = "0.39"
+repose-material = "0.39"
+repose-platform = { version = "0.39" }
 
 # repose-core = { path = "../repose/crates/repose-core" }
 # repose-ui = { path = "../repose/crates/repose-ui" }
