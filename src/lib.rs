@@ -381,7 +381,7 @@ fn network_list(creds: Vec<WifiCred>, status: Signal<String>, can_import: bool) 
                                 bottom: Dp(4.0),
                             }),
                         container_color: th.surface_container_low,
-                        content_color: Some(th.on_surface),
+                        content_color: th.on_surface,
                         shape_radius: Dp(16.0),
                         tonal_elevation: Dp(1.0),
                         ..Default::default()
